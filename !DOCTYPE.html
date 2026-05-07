@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bestie ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow-x: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 4rem;
+      margin-bottom: 10px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #fff;
+      }
+      to {
+        text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d;
+      }
+    }
+
+    .message {
+      max-width: 700px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .photo-frame {
+      margin-top: 25px;
+      background: rgba(255,255,255,0.2);
+      padding: 15px;
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .photo-frame img {
+      width: 320px;
+      max-width: 90%;
+      border-radius: 20px;
+      border: 5px solid white;
+    }
+
+    .gift-btn {
+      margin-top: 30px;
+      padding: 15px 35px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      background: white;
+      color: #ff4d6d;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .gift-btn:hover {
+      transform: scale(1.08);
+      background: #ffe6eb;
+    }
+
+    .gift-box {
+      display: none;
+      margin-top: 25px;
+      animation: fadeIn 1s ease;
+    }
+
+    .gift-box img {
+      width: 220px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .gift-text {
+      margin-top: 15px;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .flowers {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 8s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+      }
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Happy Birthday Bestie 🎂</h1>
+
+    <div class="message">
+      Thank you for being the most amazing best friend ever ❤️<br><br>
+      Every memory with you is special, every laugh is unforgettable, and every moment becomes beautiful because of you. 🌸<br><br>
+      I hope your birthday is filled with happiness, love, surprises, and all the things you deserve. You mean the world to me 💖
+    </div>
+
+    <div class="photo-frame">
+      <!-- Replace the image below with your own photo -->
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1000&auto=format&fit=crop" alt="Best Friends Photo">
+    </div>
+
+    <button class="gift-btn" onclick="showGift()">🎁 Open Your Surprise Gift</button>
+
+    <div class="gift-box" id="giftBox">
+      <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=800&auto=format&fit=crop" alt="Flowers Gift">
+      <div class="gift-text">
+        🌹 Sending you endless flowers, hugs & happiness 🌹
+      </div>
+    </div>
+
+    <footer>
+      Made with ❤️ specially for my best friend
+    </footer>
+
+    <!-- Background Music -->
+    <audio autoplay loop controls style="margin-top: 20px; border-radius: 20px;">
+      <!-- Replace with your song link -->
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+      Your browser does not support audio.
+    </audio>
+
+  </div>
+
+  <script>
+    function showGift() {
+      document.getElementById('giftBox').style.display = 'block';
+    }
+
+    // Floating Flowers Animation
+    const flowers = ['🌸','🌹','🌺','💐','🌷'];
+
+    setInterval(() => {
+      const flower = document.createElement('div');
+      flower.classList.add('flowers');
+      flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.left = Math.random() * window.innerWidth + 'px';
+      flower.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      flower.style.fontSize = (Math.random() * 20 + 20) + 'px';
+
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 10000);
+    }, 500);
+  </script>
+
+</body>
+</html>
